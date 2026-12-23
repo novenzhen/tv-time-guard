@@ -1,0 +1,18 @@
+# 构建产物
+/build/
+/dist/
+*.apk
+*.idsig
+
+# 签名密钥：切勿提交到公开仓库
+/keystore.jks
+
+# 本地临时文件
+/assets/_probe.json
+*.miora
+__pycache__/
+*.pyc
+
+# 应用市场截图与原始截图（体积大、非源码，按需自行生成）
+design/shots/
+design/store/

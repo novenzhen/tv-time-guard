@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0F1216</item>
+        <item name="android:colorAccent">#FFB300</item>
+        <item name="android:statusBarColor">#0F1216</item>
+        <item name="android:navigationBarColor">#0F1216</item>
+    </style>
+
+    <style name="FullTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0F1216</item>
+        <item name="android:colorAccent">#FFB300</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:statusBarColor">#0F1216</item>
+        <item name="android:navigationBarColor">#0F1216</item>
+    </style>
+</resources>

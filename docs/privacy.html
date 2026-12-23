@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电视时光卫士 隐私政策</title>
+<style>
+  :root {
+    --ink: #1f2933; --muted: #5b6874; --brand: #0f3d5e; --accent: #e3a008;
+    --line: #d9e0e6; --soft: #f4f7fa; --head: #e8eff4; --warn-bg: #fff8e1; --warn-line: #f0d98c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f7f8fa; color: var(--ink);
+         font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 15px; line-height: 1.8; }
+  main { max-width: 860px; margin: 32px auto; padding: 40px 48px 56px; background: #fff; border-radius: 8px;
+         box-shadow: 0 1px 4px rgba(15, 61, 94, 0.08); }
+  .bar { height: 6px; width: 90px; background: var(--accent); margin-bottom: 18px; }
+  h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.35; color: var(--brand); }
+  .meta { color: var(--muted); font-size: 13.5px; margin: 0 0 20px; }
+  .meta span { margin-right: 18px; }
+  h2 { margin: 30px 0 10px; font-size: 18px; color: var(--brand); padding-bottom: 6px; border-bottom: 2px solid var(--accent); }
+  p { margin: 8px 0; text-align: justify; }
+  ol, ul { margin: 8px 0; padding-left: 24px; }
+  li { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--head); color: var(--brand); }
+  tr:nth-child(even) td { background: var(--soft); }
+  .summary { background: var(--warn-bg); border: 1px solid var(--warn-line); border-left: 4px solid var(--accent);
+             border-radius: 4px; padding: 12px 16px; margin: 16px 0 8px; }
+  .summary b { color: var(--brand); }
+  a { color: var(--brand); }
+  @media (max-width: 640px) { main { margin: 0; padding: 24px 18px 36px; border-radius: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"></div>
+  <h1>电视时光卫士 隐私政策</h1>
+  <p class="meta"><span>版本：V1.0</span><span>生效日期：2026 年 12 月 23 日</span><span>开发者：个人开发者</span></p>
+
+  <p>「电视时光卫士」（以下简称「本应用」）是一款安装在智能电视上的观看时长管理工具，帮助家长设定每日观看时长，并通过答题奖励的方式让孩子赢得额外时长。我们深知个人信息对您和孩子的重要性，特此制定本隐私政策，说明本应用处理个人信息的<b>目的、方式、范围</b>，以及您享有的权利。</p>
+
+  <div class="summary">
+    <b>要点：</b>本应用<b>不收集、不上传、不共享</b>任何个人信息，也不包含广告、统计或第三方 SDK。运行过程中产生的观看时长、答题记录和家长设置，<b>全部只保存在您自己的电视上</b>。本应用的安装包没有申请任何联网权限，因此无法把数据发送到任何地方。
+  </div>
+
+  <h2>一、开发者信息</h2>
+  <p>本应用由个人开发者开发并独立运营，开发者即为个人信息的处理者。联系方式见本政策第九部分。</p>
+
+  <h2>二、我们处理的信息：目的、方式与范围</h2>
+  <p>为了让本应用正常工作，它会在电视本机自动记录以下信息。除此之外，本应用不处理任何其他信息。</p>
+  <table>
+    <tr><th style="width:24%">信息</th><th style="width:26%">处理目的</th><th style="width:26%">处理方式</th><th>保存位置与期限</th></tr>
+    <tr>
+      <td>观看时长</td>
+      <td>统计当天已观看的时间，在达到设定时长时显示答题页，并展示最近 14 天的使用情况</td>
+      <td>根据电视屏幕的亮起和熄灭状态自动计时，仅记录时长和屏幕开关的时间点，不涉及具体观看了什么内容</td>
+      <td>仅保存在电视本机。当天的明细在次日自动清零，只保留每日合计，最多 14 天</td>
+    </tr>
+    <tr>
+      <td>答题记录</td>
+      <td>根据答题结果发放时长奖励，并避免同一道题重复出现</td>
+      <td>只记录当天答过的题数、答对的题数和已出现题目的编号，不记录答题人的姓名或其他身份信息</td>
+      <td>仅保存在电视本机，每天零点自动清零</td>
+    </tr>
+    <tr>
+      <td>家长密码</td>
+      <td>防止孩子自行修改时长设置或延长使用时间</td>
+      <td>只保存密码经过不可逆加密（SHA-256 摘要）后的结果，<b>不保存密码本身</b>，任何人（包括开发者）都无法据此还原密码</td>
+      <td>仅保存在电视本机，直到您修改密码或卸载应用</td>
+    </tr>
+    <tr>
+      <td>家长设置</td>
+      <td>按家长设定的规则运行</td>
+      <td>记录每日可用时长、答题奖励规则、固定年级等设置项</td>
+      <td>仅保存在电视本机，直到您修改或卸载应用</td>
+    </tr>
+    <tr>
+      <td>运行状态</td>
+      <td>在应用被系统暂停或电视重启后恢复计时，避免时长统计中断</td>
+      <td>记录最后一次计时的时间点</td>
+      <td>仅保存在电视本机，随当日数据每天清零</td>
+    </tr>
+  </table>
+
+  <p><b>本应用不会收集的信息包括但不限于：</b>姓名、账号、手机号码、电子邮箱、身份证件信息、设备唯一标识符（如 IMEI、设备序列号、Android ID、MAC 地址）、地理位置、通讯录、通话记录、短信、照片、视频、音频、已安装的应用列表、上网记录，以及人脸、声纹等生物识别信息。本应用不申请摄像头、麦克风、定位、存储、通讯录等任何访问个人信息的权限。</p>
+
+  <h2>三、应用使用的系统权限</h2>
+  <p>本应用申请了以下系统权限，目的仅限于让计时和提醒功能正常运行。这些权限均不涉及读取您的个人信息，也不需要您手动授权。</p>
+  <table>
+    <tr><th style="width:38%">权限</th><th>用途</th></tr>
+    <tr><td>前台服务（FOREGROUND_SERVICE）</td><td>在您使用其他应用时保持计时服务运行</td></tr>
+    <tr><td>开机自启（RECEIVE_BOOT_COMPLETED）</td><td>电视开机后自动恢复计时</td></tr>
+    <tr><td>显示在其他应用上层（SYSTEM_ALERT_WINDOW）</td><td>达到设定时长时，在其他应用上方显示答题页</td></tr>
+    <tr><td>保持运行（WAKE_LOCK）</td><td>保证计时和提醒按时进行</td></tr>
+    <tr><td>精确闹钟（SCHEDULE_EXACT_ALARM）</td><td>定时唤醒计时服务，保证时长统计准确</td></tr>
+  </table>
+
+  <h2>四、第三方服务与信息共享</h2>
+  <p>本应用<b>不包含</b>任何第三方 SDK，不包含广告，不包含数据统计或用户行为分析功能，也不会向任何第三方提供、出售或共享信息。</p>
+  <p>您通过应用市场下载本应用时，应用市场可能依据其自身的隐私政策处理相关信息（如下载记录），这部分由应用市场的运营方负责，适用其各自的隐私政策。</p>
+
+  <h2>五、信息的保存与安全</h2>
+  <ul>
+    <li><b>保存地点：</b>全部信息仅保存在电视本机的应用私有存储区域中，不参与系统备份，不进行任何形式的上传。</li>
+    <li><b>保存期限：</b>每日合计记录最多保留 14 天，当天的明细在次日自动清除；其他设置在您修改或卸载应用前持续保留。</li>
+    <li><b>安全措施：</b>家长密码以不可逆的摘要形式保存；应用数据存放在仅本应用可以访问的私有区域中。</li>
+  </ul>
+
+  <h2>六、您的权利</h2>
+  <p>您对自己电视上保存的信息享有以下权利，并且可以随时自行行使，无需经过开发者：</p>
+  <ul>
+    <li><b>查阅：</b>打开本应用的设置页面，即可查看当天已用时长、奖励时长和最近 14 天的使用记录。</li>
+    <li><b>更正：</b>家长可以随时在设置页面修改时长、奖励规则和家长密码。</li>
+    <li><b>删除：</b>在设置页面可以将当天记录清零；在电视的系统设置中清除本应用的数据，或者卸载本应用，即可删除全部已保存的信息。</li>
+    <li><b>撤回同意：</b>由于所有信息都只保存在本机，卸载本应用即视为撤回对本政策的同意，卸载后信息会全部删除。</li>
+  </ul>
+  <p>本应用没有账号系统，不需要注册或登录，因此不存在账号注销的问题。</p>
+
+  <h2>七、未成年人保护</h2>
+  <p>本应用供家长管理孩子的观看时长使用。我们不会要求孩子提供任何个人信息，也不会收集孩子的姓名、年龄、性别、照片或声音。应用记录的观看时长属于设备层面的统计，无法识别到具体是哪一个人。</p>
+  <p>建议家长在孩子的使用过程中加以指导。如果您对未成年人信息保护有任何疑问或意见，可以通过第九部分的方式与我们联系。</p>
+
+  <h2>八、本政策的更新</h2>
+  <p>当本应用的功能发生变化导致信息处理方式改变时，我们会相应更新本隐私政策，并更新页面顶部的版本号和生效日期。对于重大变更，我们还会通过应用市场的应用页面进行提示。建议您在使用本应用前查阅本政策的最新版本。</p>
+
+  <h2>九、如何联系我们</h2>
+  <p>如果您对本隐私政策有任何疑问、意见或投诉，可以通过以下方式与我们联系：</p>
+  <p>联系邮箱：<a href="mailto:zjm881001@126.com">zjm881001@126.com</a></p>
+  <p>我们将在收到您的反馈后 15 个工作日内予以答复。</p>
+</main>
+</body>
+</html>
