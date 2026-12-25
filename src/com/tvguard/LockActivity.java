@@ -28,6 +28,7 @@ public class LockActivity extends Activity {
     private String[] letters = {"A", "B", "C", "D", "E", "F"};
 
     private Button startBtn, againBtn, backBtn, watchBtn;
+    private TextView rewardInfo;
     private TextView subtitle, qTitle, qText, feedback, notice;
     private LinearLayout root;
     private View homePanel, quizPanel, pinView, parentPanel;
@@ -148,7 +149,7 @@ public class LockActivity extends Activity {
         card.addView(sr);
         card.addView(Ui.space(this, 4));
 
-        card.addView(Ui.text(this, "③ 选择难度（难度越高，奖励越多）", 18, Ui.TEXT, true));
+        card.addView(Ui.text(this, "③ 选择难度", 18, Ui.TEXT, true));
         LinearLayout lr = Ui.row(this);
         for (int i = 0; i < 3; i++) {
             final int lv = i + 1;
@@ -159,6 +160,9 @@ public class LockActivity extends Activity {
             lr.addView(levelBtns[i], weight(1, 3));
         }
         card.addView(lr);
+        // 选择页只能选科目和难度；奖励时长、每日观看时长只在家长设置里修改，这里只做只读展示
+        rewardInfo = Ui.text(this, "", 15, Ui.SUB, false);
+        card.addView(rewardInfo);
         col.addView(card);
         col.addView(Ui.space(this, 8));
 
@@ -192,14 +196,14 @@ public class LockActivity extends Activity {
             startBtn.setText("今日答题奖励已达上限");
         } else {
             startBtn.setEnabled(true);
-            startBtn.setText("开始答题（答对奖励 " + Ui.duration(Prefs.rewardSecFor(level)) + "）");
+            startBtn.setText("开始答题");
         }
     }
 
     private void refreshHome() {
         syncSelection();
         for (int i = 0; i < 3; i++)
-            levelBtns[i].setText(Ui.LEVEL_NAMES[i + 1] + "  +" + Ui.duration(Prefs.rewardSecFor(i + 1)));
+            levelBtns[i].setText(Ui.LEVEL_NAMES[i + 1]);
 
         long used = Prefs.usedMs();
         long bonus = Prefs.allowedMs() - Prefs.limitMinForToday() * 60000L;
@@ -209,6 +213,8 @@ public class LockActivity extends Activity {
                 .append("　奖励余额 ").append(Ui.minutes(Math.max(0, bonus)));
         col_add(sb);
         subtitle.setText(sb.toString());
+        if (rewardInfo != null)
+            rewardInfo.setText("奖励时长和每日观看时长由家长设置：初级 " + Ui.duration(Prefs.rewardSecFor(1)) + " · 中级 " + Ui.duration(Prefs.rewardSecFor(2)) + " · 高级 " + Ui.duration(Prefs.rewardSecFor(3)));
     }
 
     private void col_add(StringBuilder sb) {
