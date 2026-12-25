@@ -36,6 +36,9 @@ public class MainActivity extends Activity {
         }
     };
 
+    private boolean unlocked;          // 本轮是否已通过密码验证
+    private long authUntil;            // 从悬浮窗授权页返回的宽限截止时刻（仅家长点「授权」后一次有效）
+
     private interface Save { void save(int v); }
 
     private interface Fmt { String fmt(int v); }
@@ -59,6 +62,11 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         // 首次弹窗未作选择时，返回键按「不同意并退出」处理，避免绕过弹窗直接进入
         if (!Prefs.privacyAccepted()) { agreeExit(); return; }
+        if (!unlocked) {
+            // 密码页、设置密码页按返回键不能进入设置（否则任何人都能绕过密码）
+            if (Prefs.pinSet() && currentView != null && currentView != pinView) showPin();
+            return;
+        }
         if (currentView != dashView) { showDashboard(); return; }
         super.onBackPressed();
     }
@@ -168,6 +176,18 @@ public class MainActivity extends Activity {
         Ui.hideSystemBars(this);
         MonitorService.settingsVisible = true;
         MonitorService.start(this);
+        // 离开过前台（按 Home、打开答题测试页、跳到系统设置页）后设置页一律重新上锁，
+        // 否则答题页关闭时会直接回到家长设置，孩子无需密码就能改配置。
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (Prefs.privacyAccepted() && Prefs.pinSet()) {
+            boolean fromLock = now - MonitorService.parentPassAt < 2000;
+            MonitorService.parentPassAt = 0;
+            boolean fromAuth = now < authUntil;
+            authUntil = 0;
+            if (fromLock) showDashboard();
+            else if (!fromAuth) unlocked = false;
+            if (!unlocked && currentView != pinView) showPin();
+        }
         QBank.load(this); // 首次加载失败时在这里重试
         h.removeCallbacks(ticker);
         h.post(ticker);
@@ -185,7 +205,8 @@ public class MainActivity extends Activity {
         currentView = v;
         root.removeAllViews();
         root.addView(v);
-        if (v == dashView) refreshStats();
+        if (v == dashView) { unlocked = true; refreshStats(); }
+        else if (v == pinView) unlocked = false;
     }
 
     // ---------- 密码 ----------
@@ -422,9 +443,11 @@ public class MainActivity extends Activity {
 
     private void requestOverlay() {
         try {
+            authUntil = android.os.SystemClock.elapsedRealtime() + 120000;
             Intent i = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()));
             startActivity(i);
         } catch (Exception e) {
+            authUntil = 0;
             Ui.toast(this, "这台电视没有悬浮窗设置页，请用电脑执行：adb shell appops set com.tvguard SYSTEM_ALERT_WINDOW allow");
         }
     }
@@ -445,7 +468,7 @@ public class MainActivity extends Activity {
         boolean running = MonitorService.lockVisible || isServiceRunning();
         serviceState.setText(running ? "监控服务状态：运行中" : "监控服务状态：正在启动…");
         if (QBank.size() > 0) {
-            bankState.setText("题库：已加载 " + QBank.size() + " 题（每年级每科 500 题）");
+            bankState.setText("题库：已加载 " + QBank.size() + " 题（四年级每科每级 1000 题）");
             bankState.setTextColor(Ui.OK);
         } else {
             bankState.setText("题库：加载失败" + (QBank.errorText.isEmpty() ? "" : "（" + QBank.errorText + "）"));

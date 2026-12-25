@@ -35,6 +35,8 @@ public class MonitorService extends Service {
     public static volatile long lockShownAt = 0;
     /** 家长设置页是否在前台（家长操作时不计时）。 */
     public static volatile boolean settingsVisible = false;
+    /** 答题页家长密码验证通过的时刻（elapsedRealtime）；设置页只认这个进程内标记，不认 Intent 参数。 */
+    public static volatile long parentPassAt = 0;
 
     private final Handler h = new Handler(Looper.getMainLooper());
     private long lastTick;

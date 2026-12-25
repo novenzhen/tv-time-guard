@@ -27,7 +27,7 @@ public class LockActivity extends Activity {
     private final Button[] optBtns = new Button[4];
     private String[] letters = {"A", "B", "C", "D", "E", "F"};
 
-    private Button startBtn, againBtn, backBtn;
+    private Button startBtn, againBtn, backBtn, watchBtn;
     private TextView subtitle, qTitle, qText, feedback, notice;
     private LinearLayout root;
     private View homePanel, quizPanel, pinView, parentPanel;
@@ -246,6 +246,10 @@ public class LockActivity extends Activity {
         bottom.addView(againBtn, weight(1, 6));
         backBtn = Ui.btn(this, "返回选择", 20, v -> show(0));
         bottom.addView(backBtn, weight(1, 6));
+        // 答对后才显示：带着奖励返回电视
+        watchBtn = Ui.btn(this, "继续观看", 20, v -> finish());
+        watchBtn.setVisibility(View.GONE);
+        bottom.addView(watchBtn, weight(1.2f, 6));
         col.addView(bottom);
         return col;
     }
@@ -298,6 +302,7 @@ public class LockActivity extends Activity {
         feedback.setText("");
         againBtn.setEnabled(true);
         againBtn.setText("换一题");
+        watchBtn.setVisibility(View.GONE);
         show(1);
         optBtns[0].requestFocus();
     }
@@ -322,10 +327,13 @@ public class LockActivity extends Activity {
             long add = Prefs.addEarned(reward * 1000L);
             int got = (int) Math.round(add / 1000.0);
             feedback.setTextColor(Ui.OK);
-            feedback.setText("回答正确！奖励 " + Ui.duration(got) + (got < reward ? "（今日答题奖励已达上限）" : "") + "，马上返回…");
-            finishing = true;
-            againBtn.setEnabled(false);
-            h.postDelayed(this::finish, 1800);
+            // 答对后停留在本页，由孩子自己决定：下一题 / 返回选择 / 继续观看；不选就一直停在这里
+            feedback.setText("回答正确！奖励 " + Ui.duration(got) + (got < reward ? "（今日答题奖励已达上限）" : "") + "。可以继续答题，也可以返回电视。");
+            boolean more = Prefs.earnableMs() > 0;
+            againBtn.setEnabled(more);
+            againBtn.setText(more ? "下一题" : "下一题（今日奖励已达上限）");
+            watchBtn.setVisibility(View.VISIBLE);
+            againBtn.requestFocus();
             android.util.Log.i("TVGuard", "答对：" + q.id + " 奖励 " + got + " 秒");
         } else {
             feedback.setTextColor(Ui.ERR);
@@ -350,6 +358,7 @@ public class LockActivity extends Activity {
             @Override
             public void onEnter(String pin) {
                 if (Prefs.checkPin(pin)) {
+                    MonitorService.parentPassAt = android.os.SystemClock.elapsedRealtime();
                     show(3);
                 } else {
                     Ui.toast(LockActivity.this, "密码错误");
@@ -437,7 +446,6 @@ public class LockActivity extends Activity {
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_BACK) {
-            if (finishing) return true;
             if (panel != 0) show(0);
             return true; // 不允许按返回键离开答题页
         }

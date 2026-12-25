@@ -16,7 +16,7 @@ BUILD=build
 DIST=dist
 KEY="${KEYSTORE:-keystore.jks}"
 KS_PASS="${KS_PASS:-tvguard2026}"  # 本地自签名默认口令，可用环境变量 KS_PASS 覆盖
-VERSION=1.3.0
+VERSION=1.4.0
 
 for f in "$BT/aapt2.exe" "$BT/d8.bat" "$BT/zipalign.exe" "$BT/apksigner.bat" "$AJ"; do
   [ -e "$f" ] || { echo "缺少工具: $f"; exit 1; }
@@ -30,7 +30,7 @@ echo "[1/6] 编译资源"
 "$BT/aapt2.exe" link -o "$BUILD/base.apk" -I "$AJ" \
   --manifest AndroidManifest.xml -A assets "$BUILD/res.zip" --java "$BUILD/gen" \
   --min-sdk-version 23 --target-sdk-version 30 \
-  --version-code 8 --version-name "$VERSION"
+  --version-code 9 --version-name "$VERSION"
 
 echo "[2/6] 编译 Java"
 find src -name '*.java' | sed 's#\\#/#g' > "$BUILD/sources.txt"

@@ -6,8 +6,20 @@ from fractions import Fraction
 
 SEED = 20261221
 SUBJECTS = ("math", "chinese", "english", "science")
-# 每个年级、每个科目 500 题，按难度分配
-TARGET = {1: 170, 2: 165, 3: 165}
+# 每个年级、每个科目、每个难度的题目数量。四年级每级 1000 题；五六年级每科共 500 题。
+TARGET_BY_GRADE = {
+    4: {1: 1000, 2: 1000, 3: 1000},
+    5: {1: 170, 2: 165, 3: 165},
+    6: {1: 170, 2: 165, 3: 165},
+}
+
+
+def target(grade, level):
+    return TARGET_BY_GRADE[grade][level]
+
+
+# 兼容旧引用：五六年级的配额
+TARGET = TARGET_BY_GRADE[5]
 
 
 class Bank:
@@ -42,7 +54,7 @@ class Bank:
         rnd = self.random
         bucket = self.d[subject][str(grade)][str(level)]
         tries = 0
-        while len(bucket) < TARGET[level] and tries < 40000:
+        while len(bucket) < target(grade, level) and tries < 400 * target(grade, level):
             tries += 1
             try:
                 item = rnd.choice(generators)()
